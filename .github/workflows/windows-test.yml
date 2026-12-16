@@ -1,0 +1,28 @@
+name: Windows tests
+
+# Runs the Linux-safe test subset on a real free Windows runner.
+# Nothing here needs a paid service, a GPU, or a human: pytest runs
+# headless; Windows-only behaviour (real mouse/keyboard) is covered by
+# tests that assert the executor refuses non-Windows or is skipped.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-windows:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install test deps
+        run: pip install pytest
+      - name: Run tests
+        run: python -m pytest -q
+      - name: Demo smoke test (mock planner, dry-run)
+        run: python -m divewind demo
