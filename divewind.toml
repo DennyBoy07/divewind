@@ -1,0 +1,12 @@
+# Divewind configuration — copy to divewind.toml and edit.
+# Everything here is optional; defaults are local-first and free.
+provider = "ollama"                       # ollama | openai_compatible | mock
+base_url = "http://localhost:11434/v1"    # any OpenAI-compatible endpoint
+model = "qwen2.5-vl:7b"                   # vision model in Ollama; change to yours
+# api_key = ""                            # only for hosted endpoints, never commit it
+fps = 2
+max_steps = 25
+dry_run = true                            # true = log only; --live to actually act
+auto_approve = false
+stt = "text"                              # text | whisper_local
+stt_language = "en"

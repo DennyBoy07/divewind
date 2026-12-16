@@ -1,0 +1,11 @@
+# Divewind runtime dependencies — all free, all open source.
+# Core (needed for the real Windows run):
+mss>=9.0.0            # fast screenshots (Windows/macOS/Linux)
+pyautogui>=0.9.54     # real mouse/keyboard on Windows
+
+# Optional (only for local speech-to-text):
+# faster-whisper>=1.0.0
+# sounddevice>=0.5.0   # live microphone capture (future milestone)
+
+# Tests (Linux CI + Windows CI):
+pytest>=8.0
